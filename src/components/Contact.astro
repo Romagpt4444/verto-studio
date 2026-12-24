@@ -7,7 +7,7 @@ const { t } = Astro.props;
 const cards = [
   { key: 'whatsapp', icon: 'wa', ...t.contact.cards.whatsapp },
   { key: 'instagram', icon: 'ig', ...t.contact.cards.instagram },
-  { key: 'channel', icon: 'ch', ...t.contact.cards.channel },
+  { key: 'telegram', icon: 'tg', name: 'Telegram', text: t.contacts.telegramHandle, href: t.contacts.telegram },
 ] as const;
 ---
 <section id="contact" class="section contact" aria-labelledby="contact-title" data-section>

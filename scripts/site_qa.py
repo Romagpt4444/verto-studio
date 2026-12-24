@@ -208,7 +208,7 @@ def check_home(lang: str, fails: list[str]) -> None:
     for must in (t["footer"]["metaNote"].split(" / ")[0],):
         if must not in visible:
             fails.append(f"{rel}: нет обязательного текста/ссылки: {must[:60]}")
-    for link in (t["contacts"]["telegram"], t["contacts"]["whatsapp"], t["contacts"]["instagram"], t["contacts"]["channel"]):
+    for link in (t["contacts"]["telegram"], t["contacts"]["whatsapp"], t["contacts"]["instagram"]):
         if f'href="{link}"' not in text:
             fails.append(f"{rel}: нет ссылки {link}")
     if lang == "en" and t["works"]["items"][0]["linkNote"] not in visible:

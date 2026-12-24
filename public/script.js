@@ -122,7 +122,7 @@
     const active = button.getAttribute('aria-pressed') !== 'true';
     all('[data-brief]').forEach(b => b.setAttribute('aria-pressed', String(active && b === button)));
     const task = active ? button.dataset.brief : '';
-    if (briefLink) briefLink.href = task ? `https://t.me/Verto_Studio?text=${encodeURIComponent('Здравствуйте! Хочу обсудить проект: ' + task + '. ')}` : 'https://t.me/Verto_Studio';
+    if (briefLink) briefLink.href = task ? `https://t.me/mark_websites?text=${encodeURIComponent('Здравствуйте! Хочу обсудить проект: ' + task + '. ')}` : 'https://t.me/mark_websites';
     const status = one('[data-brief-status]');
     if (status) status.textContent = task ? `«${task}» — добавим тему в черновик сообщения в Telegram.` : 'Начать можно с одного сообщения.';
   }));

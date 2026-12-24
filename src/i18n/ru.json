@@ -5,9 +5,8 @@
     "description": "Делаем сайты, лендинги, интернет-магазины и Telegram-ботов. Пишите в Telegram — ответим в течение дня."
   },
   "contacts": {
-    "telegram": "https://t.me/Verto_Studio",
-    "telegramHandle": "@Verto_Studio",
-    "channel": "https://t.me/VertoStudio_ru",
+    "telegram": "https://t.me/mark_websites",
+    "telegramHandle": "@mark_websites",
     "whatsapp": "https://wa.me/79935358696",
     "phone": "+7 993 535-86-96",
     "instagram": "https://www.instagram.com/verto_studio.ru/",
@@ -32,8 +31,7 @@
     "cta": "Обсудить в Telegram",
     "secondary": {
       "whatsapp": "WhatsApp",
-      "instagram": "Instagram*",
-      "channel": "Наш канал"
+      "instagram": "Instagram*"
     },
     "rocketHint": "Нажмите на ракету — прогреем двигатели",
     "scroll": "Листайте"
@@ -462,11 +460,6 @@
         "name": "Instagram*",
         "text": "@verto_studio.ru",
         "href": "https://www.instagram.com/verto_studio.ru/"
-      },
-      "channel": {
-        "name": "Telegram-канал",
-        "text": "Новые работы и заметки",
-        "href": "https://t.me/VertoStudio_ru"
       }
     }
   },

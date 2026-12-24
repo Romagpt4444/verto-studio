@@ -47,11 +47,11 @@ const checks = {
       const p = await page({ reducedMotion: 'reduce' });
       await p.goto(BASE + (lang === 'en' ? 'en/' : ''));
       const c = t[lang].contacts;
-      for (const [sel, href] of [['.hero-actions .btn-primary', c.telegram], ['.hero-secondary a >> nth=0', c.whatsapp], ['.hero-secondary a >> nth=1', c.instagram], ['.hero-secondary a >> nth=2', c.channel]]) {
+      for (const [sel, href] of [['.hero-actions .btn-primary', c.telegram], ['.hero-secondary a >> nth=0', c.whatsapp], ['.hero-secondary a >> nth=1', c.instagram], ['.hero-secondary a >> nth=2', c.telegram]]) {
         ok((await p.getAttribute(sel, 'href')) === href, `${lang}: ${sel} → ${href}`);
       }
       const cards = await p.$$eval('.contact-card', (els) => els.map((e) => e.getAttribute('href')));
-      ok(JSON.stringify(cards) === JSON.stringify([c.whatsapp, c.instagram, c.channel]), `${lang}: карточки контактов ${cards}`);
+      ok(JSON.stringify(cards) === JSON.stringify([c.whatsapp, c.instagram, c.telegram]), `${lang}: карточки контактов ${cards}`);
       ok((await p.textContent('.contact-cards')).includes('+7 993 535-86-96'), `${lang}: нет номера WhatsApp`);
       const notes = await p.$$eval('.meta-note', (els) => els.map((e) => e.textContent));
       ok(notes.length >= 2 && notes.every((n) => n.includes('Meta')), `${lang}: нет сноски про Meta`);
@@ -161,11 +161,11 @@ const checks = {
       const s = await q.evaluate(() => ({
         h1: document.querySelector('h1 .sr-only').textContent.trim(),
         cards: document.querySelectorAll('[data-card]').length,
-        tg: document.querySelectorAll('a[href^="https://t.me/Verto_Studio"]').length,
+        tg: document.querySelectorAll('a[href^="https://t.me/mark_websites"]').length,
         preloader: getComputedStyle(document.querySelector('.preloader')).display,
         hiddenText: [...document.querySelectorAll('main *')].filter((e) => e.children.length === 0 && e.textContent.trim() && (getComputedStyle(e).opacity === '0' || getComputedStyle(e).visibility === 'hidden')).length,
       }));
-      ok(s.h1 === 'VERTO STUDIO' && s.cards === 12 && s.tg >= 3 && s.preloader === 'none' && s.hiddenText === 0, `без JS (${lang}): ${JSON.stringify(s)}`);
+      ok(s.h1 === 'VERTO STUDIO' && s.cards === t[lang].works.items.length + 1 && s.tg >= 3 && s.preloader === 'none' && s.hiddenText === 0, `без JS (${lang}): ${JSON.stringify(s)}`);
       await q.close();
     }
     return 'FALLBACKS_OK';
